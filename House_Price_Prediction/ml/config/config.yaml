@@ -1,0 +1,4 @@
+paths:
+      raw_data1: ml/data/raw_data/data.csv
+      raw_data2: ml/data/raw_data/modified_data.csv
+      processed_data: ml/data/processed_data/

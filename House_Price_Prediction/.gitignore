@@ -1,0 +1,6 @@
+ml/data/processed_data/
+
+pycache/
+*.py[cod]
+*$py.class
+
