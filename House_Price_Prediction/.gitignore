@@ -4,3 +4,4 @@ pycache/
 *.py[cod]
 *$py.class
 
+frontend/node_modules/
