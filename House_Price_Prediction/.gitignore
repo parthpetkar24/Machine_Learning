@@ -1,5 +1,7 @@
 ml/data/processed_data/
 
+ml/models/*.joblib
+
 pycache/
 *.py[cod]
 *$py.class
