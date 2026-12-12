@@ -1,7 +1,15 @@
 paths:
-      raw_data1: ml/data/raw_data/data.csv
-      raw_data2: ml/data/raw_data/modified_data.csv
-      processed_data: ml/data/processed_data/
-      models_dir: ml/models/
-      training_data: ml/data/processed_data/train.csv
-      testing_data: ml/data/processed_data/test.csv
+  raw_data1: ml/data/raw_data/data.csv
+  processed_data: ml/data/processed_data/
+  models_dir: ml/models/
+  training_data: ml/data/processed_data/train.csv
+  testing_data: ml/data/processed_data/test.csv
+  best_model: ml/models/best_model.joblib
+
+settings:
+  target: price
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+  min_price: 50000      
+  max_price: 3000000    

@@ -1,29 +1,25 @@
-import pandas as pd
-import numpy as np
+from ..utils import load_config
 from .load_data import load_raw_data
+from .outliers import remove_price_outliers
+from .features import RAW_FEATURES
+
+TARGET = 'price'
+
 
 def cleaned_data():
+    cfg = load_config()
+    settings = cfg["settings"]
 
-    data=load_raw_data()
-    # print(data.head(5))
+    data = load_raw_data()
 
-    # Duplicate Data
-    # print(f"Total Duplicate Rows: {data.duplicated().sum()}")
-    data=data.drop_duplicates()
-    data=data.reset_index(drop=True)
-    # print(f"Dataset After Removal of Missing Values: \n{data}")
+    # Duplicate rows
+    data = data.drop_duplicates().reset_index(drop=True)
 
-    # Missing Data
-    # print(data.isnull().sum())
-    # Handling country using mode
-    # Handling Price_per_sqft using mean
-    mean_price=data['price_per_sqft'].mean()
-    data['price_per_sqft']=data['price_per_sqft'].fillna(mean_price)
+    # Invalid / extreme target values (price = 0, a 26.5M price on a 1,180 sqft house, ...)
+    data = remove_price_outliers(data, settings["min_price"], settings["max_price"])
 
-    # Categorical Data is not useful so remove it
-    categorical_features=['date','street','statezip','country','city']
-    data=data.drop(columns=categorical_features)
-    print(f"Cleaned data:\n {data} \n")
-    # print(data.isnull().sum())
+    # Only the raw model inputs + target.
+    data = data[RAW_FEATURES + [TARGET]]
 
+    print(f"Cleaned data: {data.shape}")
     return data

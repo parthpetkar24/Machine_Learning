@@ -1,45 +1,37 @@
 import pandas as pd
-from .clean_data import cleaned_data
 
 
-def detect_outliers():
+def remove_price_outliers(data: pd.DataFrame, min_price: float, max_price: float) -> pd.DataFrame:
+    # Rows whose target price is very small or extremely large.
+    before = len(data)
+    data = data[(data['price'] >= min_price) & (data['price'] <= max_price)]
+    print(f"Removed {before - len(data)} price outliers (kept {min_price:,.0f} - {max_price:,.0f})")
+    return data.reset_index(drop=True)
 
-    data = cleaned_data()
-    print(f"Duplicate:{data.duplicated().sum()}")
-    # Continuous numerical features only
+
+def detect_outliers(data: pd.DataFrame = None):
+    if data is None:
+        from .clean_data import cleaned_data   
+        data = cleaned_data()
+
+    # Only columns that exist in the cleaned data
     numerical_features = [
-        'price',
-        'sqft_living',
-        'sqft_lot',
-        'sqft_above',
-        'sqft_basement',
-        'years_since_update',
-        'living_per_bedroom',
-        'living_to_lot_ratio',
-        'log_sqft_lot'
+        'price', 'sqft_living', 'sqft_lot', 'sqft_above', 'sqft_basement',
+        'bedrooms', 'bathrooms', 'floors',
     ]
-
-    numerical_features = [
-        col for col in numerical_features if col in data.columns
-    ]
+    numerical_features = [col for col in numerical_features if col in data.columns]
 
     outlier_summary = []
 
     for col in numerical_features:
-
         Q1 = data[col].quantile(0.25)
         Q3 = data[col].quantile(0.75)
-
         IQR = Q3 - Q1
 
         lower_bound = Q1 - 1.5 * IQR
         upper_bound = Q3 + 1.5 * IQR
 
-        outliers = data[
-            (data[col] < lower_bound) |
-            (data[col] > upper_bound)
-        ]
-
+        outliers = data[(data[col] < lower_bound) | (data[col] > upper_bound)]
         count = len(outliers)
         percentage = (count / len(data)) * 100
 
@@ -48,26 +40,12 @@ def detect_outliers():
             'Outlier Count': count,
             'Outlier Percentage': round(percentage, 2),
             'Lower Bound': round(lower_bound, 2),
-            'Upper Bound': round(upper_bound, 2)
+            'Upper Bound': round(upper_bound, 2),
+            'Lowest': outliers[col].nsmallest(3).to_list(),
+            'Highest': outliers[col].nlargest(3).to_list(),
         })
 
-        print(f"\nFeature: {col}")
-        print(f"Outliers: {count} ({percentage:.2f}%)")
-        print(f"Lower Bound: {lower_bound:.2f}")
-        print(f"Upper Bound: {upper_bound:.2f}")
-
-        if count > 0:
-            print("Lowest outliers:")
-            print(outliers[col].nsmallest(10).to_list())
-
-            print("Highest outliers:")
-            print(outliers[col].nlargest(10).to_list())
-
     summary_df = pd.DataFrame(outlier_summary)
-
-    print("\nSummary")
     print(summary_df.to_string(index=False))
 
-    return data
-
-
+    return summary_df
