@@ -1,0 +1,17 @@
+paths:
+  raw_data: ml/data/raw_data/emails.csv
+  processed_data: ml/data/processed_data/
+  models_dir: ml/models/
+  training_data: ml/data/processed_data/train.csv
+  testing_data: ml/data/processed_data/test.csv
+  model: ml/models/spam_model.joblib
+  metrics: ml/models/metrics.json
+
+settings:
+  target: Prediction
+  id_column: Email No.
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+  c_grid: [0.003, 0.01, 0.03, 0.1, 0.3, 1]
+  top_words: 12

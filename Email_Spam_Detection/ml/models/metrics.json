@@ -1,0 +1,116 @@
+{
+  "accuracy": 0.9806,
+  "precision": 0.9692,
+  "recall": 0.9692,
+  "f1": 0.9692,
+  "roc_auc": 0.9986,
+  "confusion": {
+    "tn": 626,
+    "fp": 9,
+    "fn": 9,
+    "tp": 283
+  },
+  "test_size": 927,
+  "vocab_size": 3000,
+  "C": 0.01,
+  "spam_words": [
+    {
+      "word": "http",
+      "weight": 0.116
+    },
+    {
+      "word": "remove",
+      "weight": 0.108
+    },
+    {
+      "word": "ali",
+      "weight": 0.105
+    },
+    {
+      "word": "meds",
+      "weight": 0.095
+    },
+    {
+      "word": "sex",
+      "weight": 0.091
+    },
+    {
+      "word": "mobile",
+      "weight": 0.091
+    },
+    {
+      "word": "pain",
+      "weight": 0.09
+    },
+    {
+      "word": "money",
+      "weight": 0.088
+    },
+    {
+      "word": "gra",
+      "weight": 0.087
+    },
+    {
+      "word": "our",
+      "weight": 0.084
+    },
+    {
+      "word": "best",
+      "weight": 0.082
+    },
+    {
+      "word": "want",
+      "weight": 0.082
+    }
+  ],
+  "ham_words": [
+    {
+      "word": "enron",
+      "weight": -0.232
+    },
+    {
+      "word": "deal",
+      "weight": -0.151
+    },
+    {
+      "word": "hpl",
+      "weight": -0.147
+    },
+    {
+      "word": "attached",
+      "weight": -0.147
+    },
+    {
+      "word": "neon",
+      "weight": -0.128
+    },
+    {
+      "word": "aren",
+      "weight": -0.123
+    },
+    {
+      "word": "daren",
+      "weight": -0.122
+    },
+    {
+      "word": "meter",
+      "weight": -0.121
+    },
+    {
+      "word": "met",
+      "weight": -0.114
+    },
+    {
+      "word": "resume",
+      "weight": -0.114
+    },
+    {
+      "word": "hotmail",
+      "weight": -0.11
+    },
+    {
+      "word": "nom",
+      "weight": -0.11
+    }
+  ]
+}
