@@ -1,0 +1,114 @@
+{
+  "verdict": "mild_overfitting",
+  "summary": "No underfitting. The selected Logistic Regression (C=0.01) sits at the 5-fold CV F1 peak with mild overfitting (1.6 pp accuracy gap, 2.5 pp F1 gap between train and CV/test) and modest log-loss inflation (0.042 train vs 0.083 CV).",
+  "model": {
+    "algorithm": "TfidfTransformer(norm=None, sublinear_tf=True) + LogisticRegression",
+    "C": 0.01,
+    "class_weight": null,
+    "solver": "lbfgs",
+    "n_iter": 56,
+    "vocab_size": 3000,
+    "intercept": 0.6478,
+    "coef_l2_norm": 1.5424,
+    "near_zero_coef": 239
+  },
+  "dataset": {
+    "raw_rows": 5172,
+    "exact_duplicates_dropped": 541,
+    "conflicting_labels": 0,
+    "null_values": 0,
+    "train_rows": 3704,
+    "test_rows": 927,
+    "train_spam_rate": 0.3156,
+    "test_spam_rate": 0.315,
+    "exact_train_test_overlap": 0
+  },
+  "splits": {
+    "train": {
+      "accuracy": 0.9973,
+      "precision": 0.9949,
+      "recall": 0.9966,
+      "f1": 0.9957,
+      "roc_auc": 1.0,
+      "log_loss": 0.0391,
+      "brier": 0.0067,
+      "tn": 2529,
+      "fp": 6,
+      "fn": 4,
+      "tp": 1165
+    },
+    "cv": {
+      "accuracy": 0.9822,
+      "accuracy_std": 0.0027,
+      "precision": 0.9646,
+      "precision_std": 0.0055,
+      "recall": 0.9795,
+      "recall_std": 0.005,
+      "f1": 0.972,
+      "f1_std": 0.0043,
+      "roc_auc": 0.996,
+      "roc_auc_std": 0.0016,
+      "log_loss": 0.0825,
+      "log_loss_std": 0.008
+    },
+    "test": {
+      "accuracy": 0.9806,
+      "precision": 0.9692,
+      "recall": 0.9692,
+      "f1": 0.9692,
+      "roc_auc": 0.9986,
+      "log_loss": 0.0693,
+      "brier": 0.0173,
+      "tn": 626,
+      "fp": 9,
+      "fn": 9,
+      "tp": 283
+    }
+  },
+  "gaps": {
+    "train_minus_cv_accuracy": 0.0157,
+    "train_minus_cv_f1": 0.0246,
+    "train_minus_test_accuracy": 0.0167,
+    "train_minus_test_f1": 0.0265,
+    "cv_minus_train_log_loss": 0.0406
+  },
+  "validation_curve": [
+    { "C": 0.0001, "train_f1": 0.8375, "val_f1": 0.8112, "val_std": 0.0089, "train_ll": 0.2972, "val_ll": 0.3076 },
+    { "C": 0.0003, "train_f1": 0.9453, "val_f1": 0.9207, "val_std": 0.0138, "train_ll": 0.2032, "val_ll": 0.2185 },
+    { "C": 0.001,  "train_f1": 0.9773, "val_f1": 0.9586, "val_std": 0.0047, "train_ll": 0.1251, "val_ll": 0.1472 },
+    { "C": 0.003,  "train_f1": 0.9917, "val_f1": 0.9714, "val_std": 0.0023, "train_ll": 0.0763, "val_ll": 0.1062 },
+    { "C": 0.01,   "train_f1": 0.9966, "val_f1": 0.972,  "val_std": 0.0043, "train_ll": 0.0419, "val_ll": 0.0825 },
+    { "C": 0.03,   "train_f1": 0.9991, "val_f1": 0.9691, "val_std": 0.0046, "train_ll": 0.0226, "val_ll": 0.0753 },
+    { "C": 0.1,    "train_f1": 0.9996, "val_f1": 0.9653, "val_std": 0.008,  "train_ll": 0.0106, "val_ll": 0.0799 },
+    { "C": 0.3,    "train_f1": 0.9998, "val_f1": 0.9631, "val_std": 0.009,  "train_ll": 0.005,  "val_ll": 0.0924 },
+    { "C": 1.0,    "train_f1": 1.0,    "val_f1": 0.9623, "val_std": 0.0078, "train_ll": 0.0021, "val_ll": 0.1076 },
+    { "C": 3.0,    "train_f1": 1.0,    "val_f1": 0.964,  "val_std": 0.009,  "train_ll": 0.001,  "val_ll": 0.1213 }
+  ],
+  "learning_curve": [
+    { "n": 296,  "train_f1": 1.0,    "val_f1": 0.9105, "val_std": 0.0107 },
+    { "n": 740,  "train_f1": 0.9983, "val_f1": 0.945,  "val_std": 0.0089 },
+    { "n": 1185, "train_f1": 0.9989, "val_f1": 0.9546, "val_std": 0.0065 },
+    { "n": 1629, "train_f1": 0.999,  "val_f1": 0.9608, "val_std": 0.0048 },
+    { "n": 2074, "train_f1": 0.9968, "val_f1": 0.9687, "val_std": 0.0041 },
+    { "n": 2518, "train_f1": 0.9971, "val_f1": 0.972,  "val_std": 0.0037 },
+    { "n": 2963, "train_f1": 0.9966, "val_f1": 0.9716, "val_std": 0.0037 }
+  ],
+  "near_duplicates": {
+    "ge_0_99": 25,
+    "ge_0_95": 128,
+    "ge_0_90": 209,
+    "ge_0_85": 271,
+    "ge_0_80": 321,
+    "acc_ge_0_90": 1.0,
+    "acc_lt_0_90": 0.9749
+  },
+  "error_analysis": {
+    "total_errors": 18,
+    "fp": 9,
+    "fn": 9,
+    "min_error_prob": 0.117,
+    "max_error_prob": 0.731,
+    "extreme_confidence_share": 0.602,
+    "uncertain_count": 83
+  }
+}
